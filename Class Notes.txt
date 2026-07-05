@@ -1,0 +1,205 @@
+==========================================
+OLLAMA BOOTCAMP
+==========================================
+
+ChatGPT when we write a  => hi team
+for using the chatgpt using the internet 
+
+Can we build the GPT by local ?
+does openai is it running local so answer is not.
+
+for that we can used the ollama.
+
+for example:
+access any excel file, pdf file , word file => through online mode . openai chatgpt, claude, gemini all runs on website
+
+we can also download ms office(word, excel, pdf)locally as well using help of ollama we can build llm model locally and we developed the app.
+
+1. What is ollama?
+Ollama is a tool that lets you download, run and manage Large language Models directly on your computer.
+No internet required after setup
+no api keys
+no usage limits
+complete privacy
+works with python ,CLI and many apps
+
+
+2. ollama architecture
+User/app => ollama api server => model manager => model loader => LLM runtime engine => response
+
+Models are stored in 
+~/.ollama/models
+
+Supports Many models:
+llama 3, llama 3.1, Mistral,Gemma, Phi, Qwen and more.
+
+3. How ollama works (Step by Step)
+
+You send a prompt(e.g. "Explain AI").
+Ollama API received the request (Default: http://localhosr:11434).
+Ollama checks if the model exists.
+If not, it downloads the model from ollama library.
+Model is loaded into Memory (RAM/VRAM).
+LLM processes the prompt and generates output.
+Response is returned to you.
+
+4. ollama ecosystem
+Python Integration
+RAG & Agents
+Embedding
+Vector Database
+Local Documents
+Web Apps
+Ollama CLI
+
+5. Comman ollama commands
+ollama pull llama3
+ollama list
+ollama run llama3
+ollama show llama3
+ollama rm llama3
+ollama serve
+ollama help
+
+6. Example Workflow
+You (Ask uestion) =>Ollama(Local) => AI Model(llama3) => Answer(Local)
+
+7. Directory Structure
+
+8. System Requiremenets (Guide)
+=> Mimimum
+
+=> Recommended
+
+More RAM => Better Model Performance
+
+9.Use Cases
+chat with ai
+summarize documenets
+code generation 
+data analysis
+question answering
+resume analyzer
+RAG Applications
+Content Creation
+Research Assistent
+
+Starts the Handon
+1.Google => download ollama (https://ollama.com/download/windows) => install to your system
+
+2.Models
+Run models locally or use larger models in Ollama’s cloud.
+https://ollama.com/search
+
+3.open the command prompt on computer:
+>ollama ls
+
+>ollama pull deepseek-r1:1.5b
+>ollama pull llama3.2:3b
+>ollama pull llama3.2:latest
+>ollama pull glm-5.2:cloud
+
+>ollama run deepseek-r1:1.5b
+>>>what is difference between the Generative AI  vs Ai Agent vs Agentic AI 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
