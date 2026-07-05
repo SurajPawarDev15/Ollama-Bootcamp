@@ -87,7 +87,7 @@ Research Assistent
 Starts the Handon
 1.Google => download ollama (https://ollama.com/download/windows) => install to your system
 
-2.Models
+2.Different Models are there 
 Run models locally or use larger models in Ollama’s cloud.
 https://ollama.com/search
 
@@ -102,12 +102,133 @@ https://ollama.com/search
 >ollama run deepseek-r1:1.5b
 >>>what is difference between the Generative AI  vs Ai Agent vs Agentic AI 
 
+=================================================
+Create a AI Resume Analyzer
+Offline Resume Analysis using Ollama + Streamlit 
+=================================================
+Create a Project => Ollama-Bootstrap
+create a new text file => requirements.txt
+>pip install -r requirements.txt
+streamlit
+ollama
+PyPDF2
 
+=================================================
+analyzer.py
+=================================================
+import ollama
+from prompts import PROMPT
+def analyze_resume(resume_text):
 
+    prompt = PROMPT.format(resume=resume_text)
 
+    response = ollama.chat(
+        model="Qwen2.5:3b",
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ]
+    )
 
+    return response["message"]["content"]
 
+=================================================
+pdf_reader.py
+=================================================
+from PyPDF2 import PdfReader
 
+def extract_text(pdf_file):
+    reader = PdfReader(pdf_file)
+
+    text = ""
+
+    for page in reader.pages:
+        page_text = page.extract_text()
+        if page_text:
+            text += page_text
+
+    return text
+
+=================================================
+prompts.py
+=================================================
+PROMPT = """
+You are an experienced HR Manager and ATS Resume Expert.
+
+Analyze the following resume carefully.
+
+Provide the output in the following format.
+
+1. ATS Score (out of 100)
+
+2. Resume Summary
+
+3. Strengths
+
+4. Weaknesses
+
+5. Missing Skills
+
+6. Improvement Suggestions
+
+7. Suitable Job Roles
+
+8. Five Interview Questions
+
+Resume:
+
+{resume}
+"""
+=================================================
+app.py
+=================================================
+import streamlit as st
+
+from pdf_reader import extract_text
+from analyzer import analyze_resume
+
+st.set_page_config(
+    page_title="AI Resume Analyzer",
+    layout="wide"
+)
+
+st.title("📄 AI Resume Analyzer")
+st.write("Offline Resume Analysis using Ollama")
+
+uploaded_file = st.file_uploader(
+    "Upload Resume",
+    type=["pdf"]
+)
+
+if uploaded_file:
+
+    with st.spinner("Reading Resume..."):
+
+        resume = extract_text(uploaded_file)
+
+    st.success("Resume Loaded Successfully")
+
+    if st.button("Analyze Resume"):
+
+        with st.spinner("Analyzing..."):
+
+            result = analyze_resume(resume)
+
+        st.markdown(result)
+
+        st.download_button(
+            "Download Report",
+            result,
+            file_name="resume_analysis.txt"
+        )
+
+Run the app.py file
+>python -m streamlit run app.py
+
+check on the browser
+http://localhost:8501/
 
 
 
